@@ -76,15 +76,6 @@ var positionFooter = function () {
     }
 };
 
-var toggleFullScreen = function () {
-    var container = $("#main-container");
-    var resizerIcon = $("#resizer i");
-
-    container.toggleClass('container container-fluid');
-    resizerIcon.toggleClass('glyphicon-resize-full glyphicon-resize-small');
-}
-$('#resizer').click(toggleFullScreen);
-
 if (typeof FileReader === "undefined") {
     $('#dropzone, #dropzone-dialog').hide();
     $('#compat-error').show();
@@ -96,10 +87,11 @@ if (typeof FileReader === "undefined") {
 editor.setTheme("ace/theme/chrome");
 editor.renderer.setShowGutter(false);
 editor.renderer.setShowPrintMargin(false);
-editor.renderer.setPadding(20);
-editor.renderer.setScrollMargin(8, 8, 0, 0);
+editor.renderer.setPadding(12);
+editor.renderer.setScrollMargin(0, 0, 0, 0);
 editor.setHighlightActiveLine(false);
 editor.getSession().setUseWrapMode(true);
+editor.getSession().setOption('indentedSoftWrap', false);
 editor.getSession().setMode("ace/mode/sql");
 editor.setOptions({ maxLines: 5 });
 editor.setFontSize(16);
@@ -107,6 +99,8 @@ editor.setFontSize(16);
 //Update pager position
 $(window).resize(windowResize).scroll(positionFooter);
 windowResize();
+
+
 
 $(".no-propagate").on("click", function (el) { el.stopPropagation(); });
 
@@ -167,8 +161,10 @@ function loadDB(arrayBuffer) {
         $("#output-box").fadeIn();
         $(".nouploadinfo").hide();
         $("#sample-db-link").hide();
-        $("#dropzone").delay(50).animate({height: 50}, 500);
+        $("#dropzone").delay(50).animate({height: 100}, 500);
         $("#success-box").show();
+
+
 
         setIsLoading(false);
     });
