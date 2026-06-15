@@ -1,0 +1,6 @@
+User-Agent: *
+Allow: /llms.txt
+Allow: /
+
+
+LLM-Content: https://www.strerr.com/llms.txt
